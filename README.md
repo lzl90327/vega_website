@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 拾光（VEGA）官网单页
 
-## Getting Started
+Next.js App Router + TypeScript + Tailwind CSS v4 + framer-motion 实现的官方宣传单页，版式与配色对齐 Figma Make 定稿：[VEGA 官网](https://www.figma.com/make/MJm8tAL6ptmfa0hLidSfMZ/VEGA-%E5%AE%98%E7%BD%91)。
 
-First, run the development server:
+## 项目路径
+
+- 本地目录：`/Users/zuolin1/vega_website`（或你克隆后的仓库根目录）
+
+## 启动
 
 ```bash
+cd vega_website
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+浏览器打开 [http://localhost:3000](http://localhost:3000)。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+生产构建：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 修改文案与导航
 
-To learn more about Next.js, take a look at the following resources:
+所有面向用户的文案、导航锚点、能力列表、卡片与页脚链接集中在：
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`src/content/site.ts`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **导航**：编辑 `site.nav.items`（`href` 需与页面中 `Section` 的 `id` 一致，例如 `#philosophy`、`#pipeline`）。
+- **各区块**：`hero`、`philosophy`、`pipeline`、`why`、`capabilities`、`trust`、`finalCta`、`footer` 等字段对应页面上各模块。
+- **占位图**：`site.why.wireframe.placeholder` 为 `true` 时表示使用线框占位组件，便于后续替换为真实截图。
 
-## Deploy on Vercel
+页面结构与动效在 `src/components/landing/LandingPage.tsx`；基础 UI 在 `src/components/site/`（`Nav`、`Section`、`Card`、`Chip`、`Button`、`Footer`、`WireframePlaceholder`）。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 与 Figma 的差异说明
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **导航**：定稿源文件中曾出现 `#pricing` / 「价格方案」等入口；按需求已移除定价相关区块与链接，导航改为与实际上线区块一致（理念 / 工作流 / 优势 / 能力 / 口碑）。
+- **主 CTA**：导航、Hero、收尾与页脚主按钮统一为「开始使用」等**展示型**按钮（`aria-disabled`，无虚假外链），hover / focus / active 样式保留。
+- **字体**：使用 `next/font` 加载 **Inter** + **Noto Sans SC**，保证中英文均为无衬线栈，避免宋体回退。
+
+## 脚本
+
+| 命令        | 说明        |
+| ----------- | ----------- |
+| `npm run dev`   | 开发服务    |
+| `npm run build` | 生产构建    |
+| `npm run start` | 启动生产服务 |
+| `npm run lint`  | ESLint      |
